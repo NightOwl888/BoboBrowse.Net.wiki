@@ -44,7 +44,8 @@ using (IndexReader reader = IndexReader.Open(idx, true))
 {
 
 	// decorate it with a bobo index reader
-	using (BoboIndexReader boboReader = BoboIndexReader.GetInstance(reader, new IFacetHandler[] { colorHandler, categoryHandler }))
+	using (BoboIndexReader boboReader = BoboIndexReader.GetInstance(
+		reader, new IFacetHandler[] { colorHandler, categoryHandler }))
 	{
 		// creating a browse request
 		BrowseRequest br = new BrowseRequest();
@@ -57,7 +58,8 @@ using (IndexReader reader = IndexReader.Open(idx, true))
 		br.AddSelection(sel);
 
 		// parse a query
-		QueryParser parser = new QueryParser(Lucene.Net.Util.Version.LUCENE_30, "contents", new StandardAnalyzer(Lucene.Net.Util.Version.LUCENE_30));
+		QueryParser parser = new QueryParser(Lucene.Net.Util.Version.LUCENE_30, 
+			"contents", new StandardAnalyzer(Lucene.Net.Util.Version.LUCENE_30));
 		Query q = parser.Parse("cool car");
 		br.Query = q;
 
@@ -72,8 +74,8 @@ using (IndexReader reader = IndexReader.Open(idx, true))
 		br.SetFacetSpec("color", colorSpec);
 		br.SetFacetSpec("category", categorySpec);
 
-
-		SortField colorSort = new SortField("color", SortField.STRING, true);    // sort by color in descending order
+		// sort by color in descending order
+		SortField colorSort = new SortField("color", SortField.STRING, true);    
 
 		br.Sort = new SortField[] { colorSort };
 
@@ -82,7 +84,6 @@ using (IndexReader reader = IndexReader.Open(idx, true))
 
 		using (BrowseResult result = browser.Browse(br))
 		{
-
 			// search query result
 			int totalHits = result.NumHits;
 			BrowseHit[] hits = result.Hits;

@@ -16,19 +16,6 @@ Spring.Net configuration is similar to the Spring (Java) configuration, but is b
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://www.springframework.net http://www.springframework.net/xsd/spring-objects.xsd" >
   
-  <!-- This is an example of how facet handlers can be configured using an XML file via the Spring.Net 
-       dependency injection container. This requires the BoboBrowse.Net.Spring package, and you must 
-       call an overload of BoboIndexReader.GetInstance that does not accept an IEnumerable<IFacetHandler> 
-       as an argument. Additionally, you must name the configuration file "bobo.spring" and it must reside 
-       in the same directory as a Lucene.Net index. If you have multiple Lucene.Net indexes, you can use
-       multiple "bobo.spring" configuration files.
-       
-       IFacetHandler is the only interface that can be injected automatically into BoboBrowse.Net. 
-       
-       Consult the Spring.Net documentation at http://www.springframework.net/doc-latest/reference/html/objects.html
-       for complete examples of how you can wire up types, specify constructor arguments, and initialize property values.
-       -->
-  
   <object id="color" type="BoboBrowse.Net.Facets.Impl.SimpleFacetHandler, BoboBrowse.Net">
     <constructor-arg value="color"/>
     <property name="TermCountSize" value="Small"/>

@@ -120,6 +120,9 @@ using (IndexReader reader = IndexReader.Open(idx, true))
 - [Bobo-Browse (Java) Source Code Repository (r2.5.0 - current)](https://github.com/senseidb/bobo)
 - [Bobo-Browse (Java) Source Code Repository (r2.0.2 - r2.5.0-rc1)](https://code.google.com/p/bobo-browse/)
 - [Bobo-Browse (Java) Source Code Repository (r1.2.2 - r1.3.9)](http://sourceforge.net/projects/bobo-browse/)
+- [Bobo-Browse Discussion Forum (2.x version)](https://bobo.codeplex.com/discussions)
+- [Bobo-Browse Issues (2.x version)](https://bobo.codeplex.com/workitem/list/basic)
+- [Bobo-Browse Issues (2.x version based on Lucene.Net 3.0.3)](https://github.com/zhengchun/Bobo-Browse.Net/issues)
 
 ### Lucene Resources ###
 

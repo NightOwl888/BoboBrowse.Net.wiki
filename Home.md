@@ -27,6 +27,17 @@ Here are some of the basic concepts or objects to understand:
 - **FacetHandler:** A plugin into the browse engine that knows how to manipulate facet data.
 - **BoboIndexReader:** A Lucene.Net IndexReader containing a List of FacetHandlers.
 
+A typical workflow goes something like this:
+
+1. Build a Lucene.Net index (using Lucene.Net). Typically, this is done out-of-band with the rest of the workflow - an index is built once and then searched multiple times. The fields used for BoboBrowse.Net are always string data type and usually are not tokenized.
+2. Set up facet handlers for the target fields in the Lucene.Net index. This can be done using [Spring.Net XML configuration](https://github.com/NightOwl888/BoboBrowse.Net/wiki/Spring.Net-XML-Configuration) or during each request.
+3. Create a browse request instance and populate it with browse selections, an optional query, FacetSpec objects, and optional sorting instructions.
+4. Get an open Lucene.Net IndexReader.
+5. Decorate the Lucene.Net IndexReader with a BoboIndexReader.
+6. Create a BoboBrowser instance and pass it the BoboIndexReader.
+7. Call the BoboBrowser.Browse() method.
+8. Process the BrowseResult for display. The BrowseResult can contain a single page of hits (corresponding to Lucene.Net documents), a total hit count (all documents that matched), a list of BrowseFacets that match the search with the number of hits per facet, and other optional data depending on the options selected in the BrowseRequest.
+
 ###Example###
 
 ```cs

@@ -103,6 +103,107 @@ using (IndexReader reader = IndexReader.Open(idx, true))
 }
 ```
 
+### Prebuilt Facet Handler Types ###
+
+The following is a list of pre-defined facet handlers. Note that the API is extensible - you need only inherit FacetHandler&lt;FacetDataCache&gt; or FacetHander&lt;FacetDataNone&gt; to build your own facet handlers if none of the built-in types suits your needs.
+
+<table cellpadding="0" cellspacing="0" border="0">
+<tbody>
+<tr>
+<th>FacetHandler Type</th><th>Description</th>
+</tr>
+<tr>
+<td>SimpleFacetHandler</td>
+<td>Used when there is a discrete set of facet values, for example: color, with values: red,green,blue,white,black.
+Each document can have only 1 value in this field. When being indexed, this field should not be tokenized.</td>
+</tr>
+<tr>
+<td>MultiValueFacetHandler</td>
+<td>Similar to SimpleFacetHandler, MultiValueFacetHandler allows a document to have multiple values. When being indexed, this field can be tokenized. Or alternatively, one can index multiple values in multiple document fields under the same field name.</td>
+</tr>
+<tr>
+<td>CompactMultiValueFacetHandler</td>
+<td>Same as MultiValueFacetHandler, multiple values are allowed, the total possible values are limited to 32. However, this is more efficient than MultiValueFacetHandler and has a smaller memory footprint.</td>
+</tr>
+<tr>
+<td>PathFacetHandler</td>
+<td>Used to denote facet values with hierarchical structure, for example: "A/B/C/D"
+Multiple values in this field are allowed if c-tor parameter multiValue set to true. When being indexed, this field should not be tokenized.</td>
+</tr>
+<tr>
+<td>RangeFacetHandler</td>
+<td>Used to denote a range of facet, e.g. dates, prices etc.
+Each document can have only 1 value in this field. When being indexed, this field should not be tokenized. Furthermore, the values need to be formatted to ensure sorting by lexical order is the same as the value order. <b>IMPORTANT:</b> Lucene.Net's NumericField type is not supported.</td>
+</tr>
+<tr>
+<td>ComboFacetHandler</td>
+<td>Combines the values of 2 or more dependent facet handlers into a single facet.</td>
+</tr>
+<tr>
+<td>GeoFacetHandler</td>
+<td>A facet handler that has 2 dependent facet handlers - one for longitude and one for latitude values. BrowseSelection values are specified as formatted strings in the format "30,75:100", where 30 is the latitude, 75 is the longitude, and 100 are the number of miles or kilometers (depending on the miles flag set in the constructor). Results are those facets that have latitude and longitude values that fall within the radius of the selection.</td>
+</tr>
+<tr>
+<td>BucketFacetHandler</td>
+<td>Can be used to cherry pick specific values that are used to define a "bucket". For example, your documents contain individual values 1 through 5. You wan to put the odd numbers in one bucket and the even numbers in another bucket. You can specify the first bucket as an array `new string[] { "1", "3", "5" }` and the second bucket as 'new string[] { "2", "4" }`.</td>
+</tr>
+<tr>
+<td>FilteredRangeFacetHandler</td>
+<td>To Be Documented</td>
+</tr>
+<tr>
+<td>AttributesFacetHandler</td>
+<td>To Be Documented</td>
+</tr>
+<tr>
+<td>SimpleGroupbyFacetHandler</td>
+<td>To Be Documented</td>
+</tr>
+<tr>
+<td>VirtualSimpleFacetHandler</td>
+<td>To Be Documented</td>
+</tr>
+<tr>
+<td>MultiValueWithWeightFacetHandler</td>
+<td>To Be Documented</td>
+</tr>
+</tbody>
+</table>
+
+### Prebuilt Runtime Facet Handlers ###
+
+In addition to static facet handlers, which must be defined with pre-determined values, there are also runtime facet handlers. Runtime facet handlers can be injected using a custom RuntimeFacetHandlerFactory or by calling BoboBrowser.SetFacetHandler() and can contain calculated or changing values such as the current time.
+
+They can also be used as a standard facet handlers (if setting the values statically is sensible) because they  support the IFacetHandler interface.
+
+<table cellpadding="0" cellspacing="0" border="0">
+<tbody>
+<tr>
+<th>FacetHandler Type</th><th>Description</th>
+</tr>
+<tr>
+<td>DynamicTimeRangeFacetHandler</td>
+<td>A specialized range facet handler that uses blocks of time measured from the current time. The blocks are specified as a single value in the format dddhhmmss. (ddd: days (000-999), hh : hours (00-23), mm: minutes (00-59), ss: seconds (00-59)). The time ranges must be specified in ascending order and each block assumes the time range from the previous block + 1 second to the current block is the range. The current time is specified as the number of milliseconds since January 1, 1970 in universal coordinated time (UTC). For convenience, there is a GetTime() extension method in the BoboBrowse.Net.Support namespace that can be used to convert any DateTime to this format. For example, you can use DateTime.Now.GetTime() for the current time.</td>
+</tr>
+<tr>
+<td>HistogramFacetHandler<T></td>
+<td>HistogramFacetHandler<T> is a runtime facet handler that works on top of a number based facet handler, called the data facet handler. T must be a numeric data type. T and the type of the term list of the data facet handler must match. If the the data facet handler is an instance of RangeFacetHandler, it should not have the predefined ranges, otherwise loading of HistogramFacetHandler will fail.<br/><br/>
+You must specify the name of the data facet handler, the range (start and end) of values you want to collect a histogram and the unit (the width of a "bin") when you construct the HistogramFacetHandler object.<br/><br/>
+
+public HistogramFacetHandler(String name, String dataHandlerName, T start, T end, T unit)<br/><br/>
+
+HistogramFacetHandler supports BrowseSelection. It simply passes the selection to the data facet handler to build a filter. ExpandSelection of FacetSpec must be set to true to collect counts of hits that don't match the selection.<br/><br/>
+The facet values returned by the count collector of HistogramFacetHandler are the bin numbers starting from 0. They are not the values from the data facet handlers. It is applications responsibility to map the bin numbers to intervals of the actual values.</td>
+</tr>
+<tr>
+<td>GeoSimpleFacetHandler</td>
+<td>To Be Documented</td>
+</tr>
+</tbody>
+</table>
+
+
+
 ## Resources ##
 
 ### Bobo-Browse Resources ###

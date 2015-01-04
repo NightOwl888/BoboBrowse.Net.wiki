@@ -28,11 +28,19 @@ Each document can have only 1 value in this field. When being indexed, this fiel
 #### Range Strings
 Range strings are constructed using multiple parts, each with special meaning:
 
-1. Opening bracket - Can be either [ to indicate inclusive of the lower bound or ( to exclude the lower bound.
-2. A lower bound - Can be any value, but it is most sensible to use numeric or date data. When using date data, you should specify each date part from most significant to least significant (starting with the year) for proper sorting of ranges. Use * to indicate that the lower bound is open-ended - that is, it will match every facet with a value less than the upper bound.
-3. " TO " - The separator between the lower and upper bounds. Must be upper case, and must contain a space before or after the word TO.
-4. An upper bound - Can be any value larger than the lower bound, but must match the type exactly. Use * to indicate an open-ended upper bound - that is, it will match any value greater than the lower bound.
-5. Closing bracket - Can be either ] to indicate inclusive of the upper bound or ) to exclude the upper bound.
+```
+[lowerBound TO upperBound]
+(lowerBound TO upperBound]
+[* TO upperBound]
+[lowerBound TO *]
+[lowerBound TO upperBound)
+```
+
+1. **Opening bracket** - Can be either [ to indicate inclusive of the lower bound or ( to exclude the lower bound.
+2. **A lower bound** - Can be any value, but it is most sensible to use numeric or date data. When using date data, you should specify each date part from most significant to least significant (starting with the year) for proper sorting of ranges. Use * to indicate that the lower bound is open-ended - that is, it will match every facet with a value less than the upper bound.
+3. **" TO "** - The separator between the lower and upper bounds. Must be upper case, and must contain a space before or after the word TO.
+4. **An upper bound** - Can be any value larger than the lower bound, but must match the type exactly. Use * to indicate an open-ended upper bound - that is, it will match any value greater than the lower bound.
+5. **Closing bracket** - Can be either ] to indicate inclusive of the upper bound or ) to exclude the upper bound.
 
 Each range string for a given RangeFacetHandler instance need to be the same type, and the value specified for the TermListFactory&lt;T&gt; should match the type as well.
 
@@ -160,4 +168,3 @@ The facet values returned by the count collector of HistogramFacetHandler are th
 
 ### GeoSimpleFacetHandler
 To Be Documented
-

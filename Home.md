@@ -24,7 +24,7 @@ Here are some of the basic concepts or objects to understand:
 - **BrowseRequest:** A set of BrowseSelections, a keyword text query, and a set of FacetSpecs.
 - **BrowseFacet:** a facet, (a string value with a hit count)
 - **BrowseResult:** Result of a browse operation.
-- **FacetHandler:** A plugin into the browse engine that knows how to manipulate facet data.
+- **FacetHandler:** A plugin into the browse engine that knows how to manipulate facet data. See the [list of Prebuilt Facet Handler Types](https://github.com/NightOwl888/BoboBrowse.Net/wiki/Prebuilt-Facet-Handler-Types).
 - **BoboIndexReader:** A Lucene.Net IndexReader containing a List of FacetHandlers.
 
 A typical workflow goes something like this:

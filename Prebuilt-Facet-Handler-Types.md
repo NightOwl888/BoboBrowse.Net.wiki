@@ -1,6 +1,9 @@
 The following is a list of pre-defined facet handlers. Note that the API is extensible - you need only inherit FacetHandler&lt;FacetDataCache&gt; or FacetHander&lt;FacetDataNone&gt; to build your own facet handlers if none of the built-in types suits your needs.
 
-> **Tip:** A lot can be learned about how the facet handlers function by analyzing the unit tests in the [BoboTestCase.cs file](https://github.com/NightOwl888/BoboBrowse.Net/blob/master/src/BoboBrowse.Net/BoboBrowse.Tests/BoboTestCase.cs). There are one or more tests for each facet handler that demonstrate the correct input, configuration, and expected output.
+> **TIP:** A lot can be learned about how the facet handlers function by analyzing the unit tests in the [BoboTestCase.cs file](https://github.com/NightOwl888/BoboBrowse.Net/blob/master/src/BoboBrowse.Net/BoboBrowse.Tests/BoboTestCase.cs). There are one or more tests for each facet handler that demonstrate the correct input, configuration, and expected output.
+
+---
+> **IMPORTANT:** When using numeric data types, they need to be indexed as formatted strings (typically with padded leading zeros). You can specify the type and output formatting by passing a PredefinedTermListFactory&lt;T&gt; to the constructor of the facet handler. Lucene.Net's NumericField type is not supported in this scenario; use Field instead.
 
 ### SimpleFacetHandler
 Used when there is a discrete set of facet values, for example: color, with values: red,green,blue,white,black.
@@ -18,7 +21,9 @@ Multiple values in this field are allowed if c-tor parameter multiValue set to t
 
 ### RangeFacetHandler
 Used to denote a range of facet, e.g. dates, prices etc.
-Each document can have only 1 value in this field. When being indexed, this field should not be tokenized. Furthermore, the values need to be formatted to ensure sorting by lexical order is the same as the value order. **IMPORTANT:** Lucene.Net's NumericField type is not supported, use Field instead.
+Each document can have only 1 value in this field. When being indexed, this field should not be tokenized. Furthermore, the values need to be formatted to ensure sorting by lexical order is the same as the value order.
+
+**IMPORTANT:** Lucene.Net's NumericField type is not supported, use Field instead.
 
 ### ComboFacetHandler
 Combines the values of 2 or more dependent facet handlers into a single facet separated by a delimiter.

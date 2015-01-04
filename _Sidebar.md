@@ -1,4 +1,4 @@
-* [Wiki Home] (wiki)
+* [Wiki Home] (https://github.com/NightOwl888/BoboBrowse.Net/wiki/)
 
 ---
 

@@ -3,6 +3,7 @@
 ---
 
 * [Spring.Net XML Configuration](https://github.com/NightOwl888/BoboBrowse.Net/wiki/Spring.Net-XML-Configuration)
+* [Prebuilt Facet Handler Types](https://github.com/NightOwl888/BoboBrowse.Net/wiki/Prebuilt-Facet-Handler-Types)
 
 ---
 

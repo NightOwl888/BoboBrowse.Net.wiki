@@ -12,14 +12,15 @@ For the most part, we remained true to the original API, but some refactoring wa
 4. All interface names were changed to follow the .NET convention of starting with an "I" prefix. For example, the FacetCountCollector interface is now named IFacetCountCollector.
 5. Since the generic type `FacetHandler<D>` is referenced in Java as a raw `FacetHandler` type or with a wildcard generic `FacetHandler<?>`, which isn't allowed in .NET, an `IFacetHandler` interface was created in order to pass the type from one place to another without the need to also refer to the generic type `D`. So, wherever you see `FacetHandler` or `FacetHandler<?>` as a variable type in the Java documentation, you would need to use `IFacetHandler` and wherever you see `FacetHandler<D>` in the Java documentation, you would use `FacetHandler<D>` in .NET.
 6. The Close() method was renamed to Dispose() in addition to implementing IDisposable to follow the .NET conventions for garbage collection. So instead of calling Close() explicitly in a try-catch block, you should use a **using** statement in .NET.
+7. An boolean parameter `autoClose` was added to each static factory method of BoboIndexReader to indicate whether the underlying IndexReader should be closed (and disposed) when Dispose is called on BoboIndexReader. By default, the reader is not closed. This is so it is easy to nest the using statements without getting an error message from Lucene.Net when the IndexReader is disposed twice.
 
 It is helpful to have a working understanding of Lucene.Net, since Bobo-Browse uses Lucene.Net IndexReader in order to obtain index data. You would use Lucene.Net to build an index first as shown in [Create a Browse Index](https://linkedin.jira.com/wiki/display/BOBO/Create+a+Browse+Index), then use Bobo-Browse to create a browse request.
 
 ### Concepts ###
 
 Here are some of the basic concepts or objects to understand:
-- **BrowseSelection:** A selection or filter to be applied, e.g. Color=Red
-- **FacetSpec:** Specifies how facets are to be returned on the result object, e.g. Top 10 facets of car types ordered by count with a min count of 5
+- **BrowseSelection:** A selection or filter to be applied, e.g. Color=Red. Note that a browse selection can contain multiple selected options, which will typically expand the number of hits.
+- **FacetSpec:** Specifies how facets are to be returned on the result object, e.g. Top 10 facets of car types ordered by count with a min count of 5.
 - **BrowseRequest:** A set of BrowseSelections, a keyword text query, and a set of FacetSpecs.
 - **BrowseFacet:** a facet, (a string value with a hit count)
 - **BrowseResult:** Result of a browse operation.

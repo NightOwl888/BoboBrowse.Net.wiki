@@ -43,8 +43,8 @@ List<string>
 ```
 with some additional contracts:
 
-Seal() trims the unused elements
-IndexOf() return value has the same semantic as Array.BinarySearch()
+- Seal() trims the unused elements
+- IndexOf() return value has the same semantic as Array.BinarySearch()
 
 Sometimes given the nature of the field values, it is more efficient to build implementations of TermValueList to contain primitive types.
 

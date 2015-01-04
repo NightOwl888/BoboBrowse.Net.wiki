@@ -16,7 +16,7 @@ doc.Add(f); // Add to the document
 
 > **IMPORTANT:** Never store numeric data that is to be used as a faceted field in a `Lucene.Net.Documents.NumericField` (although you can use NumericField for fields that are not used by BoboBrowse.Net).
 
-### Date and Time Data
+#### Date and Time Data
 Dates must be stored as formatted strings in the Lucene.Net index, but there is more flexibility than what was provided in the Java version.
 
 The first attempt is to use a `DateTime.Parse()` method call with the invariant culture. This natively supports the following formats:

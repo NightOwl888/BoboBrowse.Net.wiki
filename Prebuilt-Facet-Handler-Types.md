@@ -27,21 +27,75 @@ Combines the values of 2 or more dependent facet handlers into a single facet se
 A facet handler that has 2 dependent facet handlers - one for longitude and one for latitude values. BrowseSelection values are specified as formatted strings in the format "30,75:100", where 30 is the latitude, 75 is the longitude, and 100 are the number of miles or kilometers (depending on the miles flag set in the constructor). Results are those facets that have latitude and longitude values that fall within the radius of the selection.
 
 ### BucketFacetHandler
-Can be used to cherry pick specific values that are used to define a "bucket". For example, your documents contain individual values 1 through 5. You wan to put the odd numbers in one bucket and the even numbers in another bucket. You can specify the first bucket as an array `new string[] { "1", "3", "5" }` and the second bucket as 'new string[] { "2", "4" }`.
+Can be used to cherry pick specific values that are used to define a "bucket". For example, your documents contain individual values 1 through 5. You wan to put the odd numbers in one bucket and the even numbers in another bucket. You can specify the first bucket as an array `new string[] { "1", "3", "5" }` and the second bucket as `new string[] { "2", "4" }`.
 
 ### FilteredRangeFacetHandler
-To Be Documented
+This is a facet handler to builds on another range facet handler with a different set of pre-defined ranges.
+Specify the instance:
+```cs
+string[] ranges = new string[] { "[2001/01/01 TO 2001/12/30]",
+                                 "[2007/01/01 TO 2007/12/30]" };
+FilteredRangeFacetHandler handler =
+  new FilteredRangeFacetHandler("filtered_date", "date", ranges);
+```
 
-### AttributesFacetHandler
-To Be Documented
+Build the selection:
+```cs
+req.SetFacetSpec("filtered_date", new FacetSpec());
+```
+
+Output:
+```
+facets=[[2001/01/01 TO 2001/12/30](1), [2007/01/01 TO 2007/12/30](1)]
+```
+
+Note that this facet handler can be instantiated at runtime and added as a runtime-facet handler:
+```cs
+BoboBrowser browser = new BoboBrowser();
+browser.SetFacetHandler(handler);
+```
+
+This is especially useful when we don't know the range set until query time, e.g. "2 days ago from now".
 
 ### SimpleGroupbyFacetHandler
-To Be Documented
+This is a composite facet handler that depend on a set of SimpleFacetHandler instances and provides a SQL-GroupBy-like functionality/view on the resulting facets values, e.g.
+```
+SELECT count(*) FROM ... GROUP BY color,shape,number;
+```
+
+Specify the instance:
+```cs
+List<string> dependsNames = new List<string>();
+dependsNames.Add("color");
+dependsNames.Add("shape");
+dependsNames.Add("number");
+ 
+// separator is the comma
+SimpleGroubyFacetHandler handler =
+    new SimpleGroupbyFacetHandler("groupby", dependsNames, ",");
+```
+
+Build the selection:
+```cs
+BrowseSelection sel = new BrowseSelection("groupby");
+sel.AddValue("red,square");
+req.AddSelection(sel);
+ 
+FacetSpec fspec = new FacetSpec();
+req.SetFacetSpec("groupby", fspec);
+```
+Output:
+```
+facets=[red,square,0005(1), red,square,0010(1)|red,square,0005(1), red,square,0010(1)]
+```
 
 ### VirtualSimpleFacetHandler
 To Be Documented
 
 ### MultiValueWithWeightFacetHandler
+To Be Documented
+
+### AttributesFacetHandler
 To Be Documented
 
 ---------

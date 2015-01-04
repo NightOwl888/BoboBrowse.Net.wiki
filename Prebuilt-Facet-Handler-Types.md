@@ -23,7 +23,36 @@ Multiple values in this field are allowed if c-tor parameter multiValue set to t
 Used to denote a range of facet, e.g. dates, prices etc.
 Each document can have only 1 value in this field. When being indexed, this field should not be tokenized. Furthermore, the values need to be formatted to ensure sorting by lexical order is the same as the value order.
 
-**IMPORTANT:** Lucene.Net's NumericField type is not supported, use Field instead.
+**IMPORTANT:** Lucene.Net's NumericField index field type is not supported, use Field instead.
+
+#### Range Strings
+Range strings are constructed using multiple parts, each with special meaning:
+
+1. Opening bracket - Can be either [ to indicate inclusive of the lower bound or ( to exclude the lower bound.
+2. A lower bound - Can be any value, but it is most sensible to use numeric or date data. When using date data, you should specify each date part from most significant to least significant (starting with the year) for proper sorting of ranges. Use * to indicate that the lower bound is open-ended - that is, it will match every facet with a value less than the upper bound.
+3. " TO " - The separator between the lower and upper bounds. Must be upper case, and must contain a space before or after the word TO.
+4. An upper bound - Can be any value larger than the lower bound, but must match the type exactly. Use * to indicate an open-ended upper bound - that is, it will match any value greater than the lower bound.
+5. Closing bracket - Can be either ] to indicate inclusive of the upper bound or ) to exclude the upper bound.
+
+Each range string for a given RangeFacetHandler instance need to be the same type, and the value specified for the TermListFactory&lt;T&gt; should match the type as well.
+
+Here is a sample declaration using currency:
+```cs
+string[] currencyRanges = new string[] { "[* TO 10.00)",       // -∞ - 9.99
+                                         "[10.00 TO 20.00)",   // 10.00 - 19.99
+                                         "[20.00 TO 50.00)",   // 20.00 - 49.99
+                                         "[50.00 TO *]" };     // 50.00 - ∞
+IFacetHandler currencyHandler = new RangeFacetHandler("cost", new TermValueListFactory<double>("c"), currencyRanges);
+```
+
+Here is a sample declaration using dates:
+```cs
+string[] dateRanges = new string[] { "[* TO 2001/12/31]",
+                                     "[2002/1/1 TO 2003/12/31]",
+                                     "[2004/1/1 TO 2005/6/30]",
+                                     "[2005/6/30 TO *]" };
+IFacetHandler dateHandler = new RangeFacetHandler("open_date", new TermValueListFactory<DateTime>("MM/dd/yyyy"), dateRanges);
+```
 
 ### ComboFacetHandler
 Combines the values of 2 or more dependent facet handlers into a single facet separated by a delimiter.
@@ -35,7 +64,8 @@ A facet handler that has 2 dependent facet handlers - one for longitude and one 
 Can be used to cherry pick specific values that are used to define a "bucket". For example, your documents contain individual values 1 through 5. You wan to put the odd numbers in one bucket and the even numbers in another bucket. You can specify the first bucket as an array `new string[] { "1", "3", "5" }` and the second bucket as `new string[] { "2", "4" }`.
 
 ### FilteredRangeFacetHandler
-This is a facet handler to builds on another range facet handler with a different set of pre-defined ranges.
+This is a facet handler to builds on another range facet handler with a different set of pre-defined ranges. See the RangeFacetHandler section above for a primer on range strings.
+
 Specify the instance:
 ```cs
 string[] ranges = new string[] { "[2001/01/01 TO 2001/12/30]",
@@ -130,5 +160,4 @@ The facet values returned by the count collector of HistogramFacetHandler are th
 
 ### GeoSimpleFacetHandler
 To Be Documented
-
 

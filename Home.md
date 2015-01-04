@@ -37,6 +37,7 @@ A typical workflow goes something like this:
 6. Create a BoboBrowser instance and pass it the BoboIndexReader.
 7. Call the BoboBrowser.Browse() method.
 8. Process the BrowseResult for display. The BrowseResult can contain a single page of hits (corresponding to Lucene.Net documents), a total hit count (all documents that matched), a list of BrowseFacets that match the search with the number of hits per facet, and other optional data depending on the options selected in the BrowseRequest.
+9. Clean up by calling Dispose() on the BoboIndexReader, BoboBrowser, and BrowseResult objects.
 
 ###Example###
 

@@ -4,7 +4,7 @@
 
 * [Spring.Net XML Configuration](https://github.com/NightOwl888/BoboBrowse.Net/wiki/Spring.Net-XML-Configuration)
 * [Prebuilt Facet Handler Types](https://github.com/NightOwl888/BoboBrowse.Net/wiki/Prebuilt-Facet-Handler-Types)
-
+* [Understanding Formatting](https://github.com/NightOwl888/BoboBrowse.Net/wiki/Understanding-Formatting)
 ---
 
 - [Getting Started](https://linkedin.jira.com/wiki/display/BOBO/Getting+Started)

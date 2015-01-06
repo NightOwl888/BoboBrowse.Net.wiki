@@ -8,7 +8,7 @@ Since this is for the most part a line-by-line port of the Java version of Bobo-
 
 For the most part, we remained true to the original API, but some refactoring was done in order to account for differences between Java and .NET conventions, generics, and scoping. Here are some general rules to follow when following the documentation samples that are based on the Java version.
 
-1. All types from the com.browseengine.bobo.api Java package are in the root namespace BoboBrowse.Net, other packages follow the same conventions as they do in Java.
+1. All types from the com.browseengine.bobo.api Java package are in the root namespace BoboBrowse.Net, other packages follow the same namespace conventions as they do in Java.
 2. Casing of all methods and properties were changed to be [Pascal case](http://c2.com/cgi/wiki?PascalCase).
 3. Many set[Method] and get[Method] methods were changed to be properties. So, if you don't see a corresponding method, you should look for a property with the same name (minus the set or get prefix). For example, the BrowseRequest.setCount() method was changed to be a property named BrowseRequest.Count.
 4. All interface names were changed to follow the .NET convention of starting with an "I" prefix. For example, the FacetCountCollector interface is now named IFacetCountCollector.
@@ -131,6 +131,8 @@ using (IndexReader reader = IndexReader.Open(idx, true))
 - [Facet-based Boosting of Score](https://linkedin.jira.com/wiki/display/BOBO/Facet+based+Boosting+of+Score)
 - [Histogram Facet Handler](https://linkedin.jira.com/wiki/display/BOBO/HistogramFacetHandler)
 - [Score Adjustment Using Facets](https://linkedin.jira.com/wiki/display/BOBO/Score+adjustment+using+Facets)
+- [Implementation Details](https://code.google.com/p/bobo-browse/wiki/Implementation)
+- [Facet Handler Implementation Details](https://code.google.com/p/bobo-browse/wiki/FacetHandler)
 - [Search the Bobo-Browse Code Repository](https://linkedin.jira.com/wiki/display/BOBO/Search+the+Bobo-Browse+code+repository)
 - [Bobo Test Data](https://linkedin.jira.com/wiki/display/BOBO/Bobo+Test+Data)
 - [Bobo-Browse (Java) Source Code Repository (r2.5.0 - current)](https://github.com/senseidb/bobo)

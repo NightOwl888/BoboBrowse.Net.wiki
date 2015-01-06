@@ -1,5 +1,7 @@
 BoboBrowse.Net is a faceted browse engine implemented on a top of Lucene.Net. Originally ported from wonderful Java library developed by John Wang (http://javasoze.github.com/bobo/ ). While Lucene.Net is good with unstructured data, BoboBrowse.Net fills in the missing piece to handle semi-structured and structured data.
 
+Bobo Browse is an information retrieval technology that provides navigational browsing into a semi-structured dataset. Beyond the result set from queries and selections, Bobo Browse also provides the facets from this point of browsing.
+
 Since this is for the most part a line-by-line port of the Java version of Bobo-Browse, this guide isn't intended to be a complete replacement for the original documentation, but is to supplement the Java documentation that is currently available in order to get .NET developers up to speed on the differences.
 
 ### Differences Between the Java Version and This One ###

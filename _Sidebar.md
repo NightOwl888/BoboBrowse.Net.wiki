@@ -16,6 +16,8 @@
 - [Facet-based Boosting of Score](https://linkedin.jira.com/wiki/display/BOBO/Facet+based+Boosting+of+Score)
 - [Histogram Facet Handler](https://linkedin.jira.com/wiki/display/BOBO/HistogramFacetHandler)
 - [Score Adjustment Using Facets](https://linkedin.jira.com/wiki/display/BOBO/Score+adjustment+using+Facets)
+- [Implementation Details](https://code.google.com/p/bobo-browse/wiki/Implementation)
+- [Facet Handler Implementation Details](https://code.google.com/p/bobo-browse/wiki/FacetHandler)
 - [Search the Bobo-Browse Code Repository](https://linkedin.jira.com/wiki/display/BOBO/Search+the+Bobo-Browse+code+repository)
 - [Bobo Test Data](https://linkedin.jira.com/wiki/display/BOBO/Bobo+Test+Data)
 - [Bobo-Browse (Java) Source Code Repository (r2.5.0 - current)](https://github.com/senseidb/bobo)

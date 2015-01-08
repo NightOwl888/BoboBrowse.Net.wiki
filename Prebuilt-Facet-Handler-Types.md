@@ -141,6 +141,9 @@ To Be Documented
 ### AttributesFacetHandler
 To Be Documented
 
+### MultiRangeFacetHandler
+To Be Documented
+
 ---------
 ## Prebuilt Runtime Facet Handlers ##
 

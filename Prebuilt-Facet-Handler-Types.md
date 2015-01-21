@@ -56,11 +56,59 @@ IFacetHandler currencyHandler = new RangeFacetHandler("cost", new TermValueListF
 Here is a sample declaration using dates:
 ```cs
 string[] dateRanges = new string[] { "[* TO 2001/12/31]",
-                                     "[2002/1/1 TO 2003/12/31]",
-                                     "[2004/1/1 TO 2005/6/30]",
-                                     "[2005/6/30 TO *]" };
+                                     "[2002/01/01 TO 2003/12/31]",
+                                     "[2004/01/01 TO 2005/06/30]",
+                                     "[2005/06/30 TO *]" };
 IFacetHandler dateHandler = new RangeFacetHandler("open_date", new TermValueListFactory<DateTime>("MM/dd/yyyy"), dateRanges);
 ```
+
+Range strings serve 3 different purposes:
+
+1. To identify the lower and upper bound of the range.
+2. To provide lexical sort order so the range facets can be sorted ascending or descending.
+3. To act as key for user selections and for updating counts on the user interface.
+
+For this reason, the range string cannot change from this rigid format when provided to BoboBrowse or when updating the user interface.
+
+##### Custom Range String Formatting (For Display)
+
+To create a custom format for display on the user interface, use the [RangeStringFormatter](https://github.com/NightOwl888/BoboBrowse.Net/blob/master/src/BoboBrowse.Net/BoboBrowse.Net/Support/RangeStringFormatter.cs) class in the `BoboBrowse.Net.Support namespace`. This class was added to the .NET port (it does not exist in the Java version) to provide better flexibility with regard to UI display of range strings.
+
+After a browse operation, you can access the BrowseFacet instances by calling IFacetAccessible.GetFacets(). If they correspond to a facet that uses RangeFacetHandler, you can use a single RangeStringFormatter to format all of the ranges for that handler.
+
+```cs
+// Perform browse first (we are assuming the "date" field is configured with a 
+// RangeFacetHandler, it is using PredefinedTermListFactory<DateTime>, and it
+// is configured with the same dateRanges as the last section.).
+IBrowsable browser = new BoboBrowser(boboReader);
+BrowseResult result = browser.Browse(browseRequest);
+
+// Get the facet
+IFacetAccessible rangeFacet = result.FacetMap["date"];
+// Create a range string formatter
+// The second and third arguments are optional strings that are used to format
+// any open-ended lower bound or open-ended upper bound, respectively.
+RangeStringFormatter formatter = new RangeStringFormatter<DateTime>("{0:d} to {1:d}", "Before {1:d}", "{0:d} and After");
+// Loop through the facet values
+foreach (BrowseFacet facetValue in rangeFacet.GetFacets())
+{
+    // Format the range string
+    var formattedForDisplay = formatter.Format(facetValue.Value);
+    
+    Console.WriteLine("'" + facetValue.Value + "' was converted to '" + formattedForDisplay + "'");
+}
+``` 
+
+Output (assuming en-US culture):
+
+```
+'[* TO 2001/12/31]' was converted to 'Before 12/31/2001'
+'[2002/01/01 TO 2003/12/31]' was converted to '1/1/2002 to 12/31/2003'
+'[2004/01/01 TO 2005/06/30]' was converted to '1/1/2004 to 6/30/2005'
+'[2005/06/30 TO *]' was converted to '6/30/2005 and After'
+```
+
+> NOTE: Formatted range strings are not valid as selection values. Typically, you will still need to store the original range string in a hidden field/attribute on the UI even if you don't display it so you can use it to do another browse after the user changes their selections.
 
 ### ComboFacetHandler
 Combines the values of 2 or more dependent facet handlers into a single facet separated by a delimiter.

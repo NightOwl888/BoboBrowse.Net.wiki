@@ -122,6 +122,7 @@ using (IndexReader reader = IndexReader.Open(idx, true))
 
 ### Bobo-Browse Resources ###
 
+- [Faceted Search with Bobo](http://24days.in/umbraco/2014/search-with-bobo/)
 - [Bobo-Browse Wiki Home](https://linkedin.jira.com/wiki/display/BOBO/Home)
 - [Getting Started](https://linkedin.jira.com/wiki/display/BOBO/Getting+Started)
 - [Create a Browse Index](https://linkedin.jira.com/wiki/display/BOBO/Create+a+Browse+Index)

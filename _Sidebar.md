@@ -8,6 +8,7 @@
 
 ---
 
+- [Faceted Search with Bobo](http://24days.in/umbraco/2014/search-with-bobo/)
 - [Getting Started](https://linkedin.jira.com/wiki/display/BOBO/Getting+Started)
 - [Create a Browse Index](https://linkedin.jira.com/wiki/display/BOBO/Create+a+Browse+Index)
 - [Facet Query](https://linkedin.jira.com/wiki/display/BOBO/Facet+Query)

@@ -50,7 +50,10 @@ string[] currencyRanges = new string[] { "[* TO 10.00)",       // -∞ - 9.99
                                          "[10.00 TO 20.00)",   // 10.00 - 19.99
                                          "[20.00 TO 50.00)",   // 20.00 - 49.99
                                          "[50.00 TO *]" };     // 50.00 - ∞
-IFacetHandler currencyHandler = new RangeFacetHandler("cost", new PredefinedTermListFactory<double>("c"), currencyRanges);
+IFacetHandler currencyHandler = new RangeFacetHandler(
+    "cost", 
+    new PredefinedTermListFactory<double>("c"), 
+    currencyRanges);
 ```
 
 Here is a sample declaration using dates:
@@ -59,7 +62,10 @@ string[] dateRanges = new string[] { "[* TO 2001/12/31]",
                                      "[2002/01/01 TO 2003/12/31]",
                                      "[2004/01/01 TO 2005/06/30]",
                                      "[2005/06/30 TO *]" };
-IFacetHandler dateHandler = new RangeFacetHandler("open_date", new PredefinedTermListFactory<DateTime>("MM/dd/yyyy"), dateRanges);
+IFacetHandler dateHandler = new RangeFacetHandler(
+    "open_date", 
+    new PredefinedTermListFactory<DateTime>("MM/dd/yyyy"), 
+    dateRanges);
 ```
 
 Range strings serve 3 different purposes:

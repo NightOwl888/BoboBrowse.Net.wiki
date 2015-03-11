@@ -42,7 +42,7 @@ Range strings are constructed using multiple parts, each with special meaning:
 4. **An upper bound** - Can be any value larger than the lower bound, but must match the type exactly. Use * to indicate an open-ended upper bound - that is, it will match any value greater than the lower bound.
 5. **Closing bracket** - Can be either ] to indicate inclusive of the upper bound or ) to exclude the upper bound.
 
-Each range string for a given RangeFacetHandler instance need to be the same type, and the value specified for the TermListFactory&lt;T&gt; should match the type as well.
+Each range string for a given RangeFacetHandler instance need to be the same type, and the value specified for the TermListFactory should match the type as well.
 
 Here is a sample declaration using currency:
 ```cs
@@ -50,7 +50,7 @@ string[] currencyRanges = new string[] { "[* TO 10.00)",       // -∞ - 9.99
                                          "[10.00 TO 20.00)",   // 10.00 - 19.99
                                          "[20.00 TO 50.00)",   // 20.00 - 49.99
                                          "[50.00 TO *]" };     // 50.00 - ∞
-IFacetHandler currencyHandler = new RangeFacetHandler("cost", new TermValueListFactory<double>("c"), currencyRanges);
+IFacetHandler currencyHandler = new RangeFacetHandler("cost", new PredefinedTermListFactory<double>("c"), currencyRanges);
 ```
 
 Here is a sample declaration using dates:
@@ -59,7 +59,7 @@ string[] dateRanges = new string[] { "[* TO 2001/12/31]",
                                      "[2002/01/01 TO 2003/12/31]",
                                      "[2004/01/01 TO 2005/06/30]",
                                      "[2005/06/30 TO *]" };
-IFacetHandler dateHandler = new RangeFacetHandler("open_date", new TermValueListFactory<DateTime>("MM/dd/yyyy"), dateRanges);
+IFacetHandler dateHandler = new RangeFacetHandler("open_date", new PredefinedTermListFactory<DateTime>("MM/dd/yyyy"), dateRanges);
 ```
 
 Range strings serve 3 different purposes:
